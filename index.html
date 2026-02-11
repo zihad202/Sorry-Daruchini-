@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry Eva</title>
+<style>
+body {
+  background:#111;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+  font-family:'Arial', sans-serif;
+  overflow:hidden;
+  color:white;
+  text-align:center;
+}
+
+/* Container */
+.container{
+  display:flex;
+  align-items:center;
+  gap:40px;
+}
+
+/* Cute Cartoon */
+.cartoon{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+/* Face */
+.face{
+  width:100px;
+  height:100px;
+  background:#ffd6a5;
+  border-radius:50%;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.eyes{
+  display:flex;
+  justify-content:space-between;
+  width:50px;
+  margin-top:10px;
+}
+
+.eye{
+  width:12px;
+  height:12px;
+  background:black;
+  border-radius:50%;
+  position:relative;
+}
+
+.eye::before{
+  content:'';
+  position:absolute;
+  top:-6px;
+  width:12px;
+  height:2px;
+  background:#000;
+  border-radius:1px;
+  transform: rotate(-20deg);
+}
+
+.eye:last-child::before{
+  transform: rotate(20deg);
+}
+
+.mouth{
+  width:40px;
+  height:20px;
+  border-bottom:3px solid #000;
+  border-radius:0 0 50px 50px;
+  margin-top:5px;
+  transform: rotate(180deg);
+}
+
+.tear{
+  width:6px;
+  height:12px;
+  background:#4da6ff;
+  border-radius:50%;
+  position:absolute;
+  left:70%;
+  top:60%;
+  animation: drop 2s infinite;
+}
+
+.body{
+  width:60px;
+  height:90px;
+  background:#ff4d6d;
+  border-radius:30px;
+  margin-top:-10px;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-15px);}
+}
+
+@keyframes drop{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(20px);opacity:0;}
+}
+
+/* Heart Grid (Classic Heart Shape) */
+.heart{
+  display:grid;
+  grid-template-columns:repeat(7,40px);
+  gap:5px;
+  position:relative;
+}
+
+.heart div{
+  width:40px;
+  height:40px;
+  background:red;
+  border-radius:50%;
+}
+
+/* Eva Text inside Heart */
+#evaText{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:48px; /* bigger */
+  font-weight:bold;
+  text-align:center;
+  color: #00ff00; /* green */
+  animation: fadeInEva 2s forwards;
+  animation-delay:3s;
+  opacity:0;
+}
+
+@keyframes fadeInEva{
+  0%{opacity:0; transform:translate(-50%,-50%) scale(0);}
+  100%{opacity:1; transform:translate(-50%,-50%) scale(1);}
+}
+
+/* Messages */
+#msg1, #msg2{
+  font-size:26px; /* bigger */
+  max-width:400px;
+  opacity:0;
+  margin-top:15px;
+  line-height:1.3;
+  font-weight:500;
+}
+
+#msg1{
+  animation:fadeSlide 1s forwards;
+  animation-delay:5s;
+}
+
+#msg2{
+  animation:fadeSlide 1s forwards;
+  animation-delay:7s;
+}
+
+@keyframes fadeSlide{
+  0%{opacity:0; transform:translateY(10px);}
+  100%{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Cartoon -->
+  <div class="cartoon">
+    <div class="face">
+      <div class="eyes">
+        <div class="eye"></div>
+        <div class="eye"></div>
+      </div>
+      <div class="mouth"></div>
+      <div class="tear"></div>
+    </div>
+    <div class="body"></div>
+  </div>
+
+  <!-- Heart with Eva -->
+  <div class="heart" id="heart">
+    <!-- Heart Shape Pattern -->
+    <div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    <div id="evaText">Eva🫶</div>
+  </div>
+
+</div>
+
+<!-- Messages -->
+<p id="msg1">Miss Daruchini🎀</p>
+<p id="msg2">yesterday night I did what makes you cute anger but I didn’t mean that, now please forgive me🥺</p>
+
+</body>
+</html>
